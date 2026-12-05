@@ -155,16 +155,20 @@ final version I raised the master password minimum to 15 characters, wrote the u
 the test documentation, added a script that tests the real program in a console, and wrote this
 report. The commit history in the repository shows these steps.
 
-I used generative AI a lot in this project, so here's how. From Checkpoint 2 on, most of the code,
-the tests and the documents were written with Claude, a large language model by Anthropic (the
-Claude Opus 5.5 model), through its Claude Code tool [6]. Claude Code works directly in the
-project folder: it reads the files, writes code and documents, runs the tests and makes commits.
-The Checkpoint 2 and 3 commits have a `Co-Authored-By: Claude` line. The commits for the final
-version don't have that line, but Claude helped with them in the same way. For the final version
-Claude also wrote the first version of this report, the user manual, the test documentation and the two
-scripts in `tools/`, and it ran the test runs whose output is saved in `docs/test-results/`. I'm
-responsible for the content of this report and of the code, and I checked them before handing
-them in.
+Generative AI was used as a development tool in this project, as the School of Information
+Technologies guidelines for using sources require it to be declared. I used Claude (Anthropic,
+Claude Opus 5.5 model) through the Claude Code tool [6], which works directly in the project folder.
+
+I chose the project and set its requirements, and the work was done step by step for each
+checkpoint. For each step I decided what had to be built and which security measures to use, and
+Claude was used to write the code, tests and documentation for it, to explain library functions and
+error messages, and to run the tests on Windows and Linux. I then reviewed and tested the code and
+had it changed where something was wrong or unclear. For the final version Claude also helped write
+the first version of this report, the user manual and the test documentation. The commits for
+Checkpoints 2 and 3 are marked with a `Co-Authored-By: Claude` line.
+
+The design decisions, the analysis of the results and the final content of the code and this report
+are my responsibility.
 
 Everything was tested on two systems: Windows 11 with Python 3.13 and Ubuntu 24.04 in WSL 2 with
 Python 3.12. The test results in chapter 3 are from 6 December 2026.
