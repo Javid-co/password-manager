@@ -1,0 +1,140 @@
+bandit static analysis
+date: 2026-12-06 00:19 (UTC+2), Windows 11, Python 3.13.7, bandit 1.9.4
+commit: 7c901b7
+
+1) Normal run: bandit -r src
+   The 7 findings checked by hand have a # nosec comment with the reason in the code.
+
+Run started:2026-12-05 22:19:48.345655+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 1592
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 7
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.7
+[tester]	WARNING	nosec encountered (B105), but no failed test on file src\pwmanager\validate.py:36
+[tester]	WARNING	nosec encountered (B105), but no failed test on file src\pwmanager\validate.py:36
+
+2) The same run with --ignore-nosec, to show what the 7 findings are: bandit -r src --ignore-nosec
+
+Run started:2026-12-05 22:19:48.756965+00:00
+
+Test results:
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src\pwmanager\audit.py:112:8
+111	        # A broken log must not stop the command or print anything.
+112	        except Exception:  # nosec B110
+113	            pass
+114	
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src\pwmanager\clipboard.py:12:0
+11	# Only the fixed commands from _tools() are run, without a shell.
+12	import subprocess  # nosec B404
+13	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src\pwmanager\clipboard.py:144:12
+143	        try:
+144	            subprocess.run(cmd, input=data, check=True, timeout=5,  # nosec B603
+145	                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+146	        except (OSError, subprocess.SubprocessError):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src\pwmanager\clipboard.py:159:18
+158	            # paste_cmd is also a fixed list from _tools(), and there is no shell.
+159	            out = subprocess.run(paste_cmd, capture_output=True, check=True,  # nosec B603
+160	                                 timeout=5)
+161	        except (OSError, subprocess.SubprocessError):
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src\pwmanager\secmem.py:125:8
+124	            self.wipe()
+125	        except Exception:  # nosec B110
+126	            pass
+127	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: '1024'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: src\pwmanager\validate.py:36:34
+35	# bandit B105 thinks "password": 1024 is a hard-coded password. It is a length limit.
+36	MAX_FIELD_LEN = {"username": 256, "password": 1024, "notes": 1024}  # nosec B105
+37	MAX_ANSWER_LEN = 16
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src\pwmanager\vault.py:148:8
+147	            self.lock()
+148	        except Exception:  # nosec B110
+149	            pass
+150	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1592
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 7
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 6
+Files skipped (0):
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.13.7
