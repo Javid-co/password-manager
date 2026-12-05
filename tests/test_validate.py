@@ -105,8 +105,8 @@ def test_bad_passwords(value):
 
 
 @pytest.mark.parametrize("value, ok", [
-    ("x" * 11, False), ("x" * 12, True), ("x" * 1024, True), ("x" * 1025, False),
-    ("twelve chars\n", False), ("twelve‮chars", False),
+    ("x" * 14, False), ("x" * 15, True), ("x" * 1024, True), ("x" * 1025, False),
+    ("fifteen chars!!\n", False), ("fifteen‮chars!!", False),
 ])
 def test_master_password(value, ok):
     if ok:

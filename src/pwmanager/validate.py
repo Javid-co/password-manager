@@ -29,7 +29,9 @@ LENGTH_RE = re.compile(r"[0-9]{1,3}")
 TIMESTAMP_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
 
 MIN_GEN_LEN, MAX_GEN_LEN, DEFAULT_GEN_LEN = 8, 128, 20
-MIN_MASTER_LEN, MAX_MASTER_LEN = 12, 1024
+# NIST SP 800-63B-4 (2025) asks for at least 15 characters when a password is
+# the only factor, so the minimum went up from 12 to 15 for the final version.
+MIN_MASTER_LEN, MAX_MASTER_LEN = 15, 1024
 # bandit B105 thinks "password": 1024 is a hard-coded password. It is a length limit.
 MAX_FIELD_LEN = {"username": 256, "password": 1024, "notes": 1024}  # nosec B105
 MAX_ANSWER_LEN = 16
@@ -115,7 +117,7 @@ def password(value, label="password"):
 
 
 def master_password(value, label="master password"):
-    """M1: 12 to 1024 characters."""
+    """M1: 15 to 1024 characters."""
     return secret_field(label, value, MAX_MASTER_LEN, MIN_MASTER_LEN)
 
 

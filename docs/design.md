@@ -139,7 +139,7 @@ would be.
 
 | ID | Threat | Rating | Mitigation |
 |---|---|---|---|
-| M1 | Attacker with a copy of the vault guesses the master password offline (brute force or wordlist) | High | Key is derived with Argon2id (64 MiB memory, 3 iterations), so every guess is slow. A random 16-byte salt per vault stops precomputed tables. `init` requires at least 12 characters. |
+| M1 | Attacker with a copy of the vault guesses the master password offline (brute force or wordlist) | High | Key is derived with Argon2id (64 MiB memory, 3 iterations), so every guess is slow. A random 16-byte salt per vault stops precomputed tables. `init` requires at least 15 characters, the NIST SP 800-63B-4 minimum for a password used on its own. |
 | M2 | Master password is visible while typing | Low | Read with `getpass`, so it is not echoed. |
 | M3 | Master password ends up in shell history or the process list | Medium | There is no option to pass it as an argument. It is only read from the prompt. |
 | M4 | Master password or key leaks through an error message or traceback | Medium | Exceptions are caught at the top of the program and only a short generic message is printed. Nothing secret is logged (see L1, L2). |

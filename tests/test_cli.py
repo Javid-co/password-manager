@@ -79,7 +79,7 @@ def test_init_twice_refused(vault, term, capsys):
 def test_short_master_refused(tmp_path, term, capsys):
     term.secrets = ["short", "short"]
     assert cli.main(["--vault", str(tmp_path / "v.json"), "init"]) == 1
-    assert "at least 12" in capsys.readouterr().err
+    assert "at least 15" in capsys.readouterr().err
 
 
 def test_delete_needs_confirmation(vault, term):
