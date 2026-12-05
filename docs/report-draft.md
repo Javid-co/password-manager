@@ -2,7 +2,9 @@
 
 Javid Malikzade, ICS0022 Secure Programming, TalTech, autumn 2026
 
-Draft for Checkpoint 3. The final version will be handed in with the code before Week 14.
+Draft for Checkpoint 3, kept for the record. The final report is [report.md](report.md), printed
+as [report.pdf](report.pdf). Some details here are out of date, for example the master password
+minimum is now 15 characters.
 
 ## 1. Introduction
 

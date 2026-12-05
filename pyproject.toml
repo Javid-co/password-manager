@@ -10,6 +10,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "bandit>=1.7"]
+docs = ["markdown>=3.5", "pypdf>=4.0"]
 
 [project.scripts]
 pwm = "pwmanager.cli:main"
