@@ -123,7 +123,7 @@ The test names are in `tests/<file>.py::<test>` form without the `tests/` prefix
 | T34 | Typed secrets left in memory | `add` and `change-master` | All 6 typed secrets are zeros afterwards | Pass | `test_secmem::test_cli_wipes_every_typed_secret` |
 | T35 | Master password after a failed unlock | Wrong password | Wiped | Pass | `test_secmem::test_cli_wipes_master_after_wrong_password` |
 | T36 | Copies made by the crypto code | Derive a key, encrypt, decrypt | Encoded password, JSON text and plaintext bytes are zeros | Pass | `test_secmem::test_derive_key_wipes_the_encoded_password`, `test_secmem::test_encrypt_and_decrypt_wipe_the_plaintext` |
-| T37 | Key written to the page file (R1) | New key buffer | Locked in RAM with `VirtualLock` | Pass on Windows (Windows only) | `test_secmem::test_secret_bytes_locked_in_ram_on_windows` |
+| T37 | Key written to the page file (R1) | New key buffer | Locked in RAM with `VirtualLock` | Pass on Windows, skipped on Linux (memory lock limit) | `test_secmem::test_secret_bytes_locked_in_ram_on_windows` |
 | T38 | Key shown or saved by accident | `repr()`, `str()`, `pickle` | Hidden, pickling refused | Pass | `test_secmem::test_secret_bytes_hides_content` |
 
 ### 4.5 Access control
