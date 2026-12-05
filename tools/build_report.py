@@ -45,7 +45,7 @@ BROWSERS = [
 ]
 
 # Headings without a number. The TOC lists every heading after its own.
-UNNUMBERED = {"Abstract", "List of abbreviations and terms", "Table of contents",
+UNNUMBERED = {"Author's declaration of originality", "Abstract", "List of abbreviations and terms", "Table of contents",
               "List of figures", "List of tables", "References"}
 NUMBERED_RE = re.compile(r"\d+(\.\d+)* ")
 CAPTION_RE = re.compile(r"(Figure|Table) (\d+)\. ")

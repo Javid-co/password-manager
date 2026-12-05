@@ -9,6 +9,14 @@ lecturer_degree:
 place_year: Tallinn 2026
 ---
 
+# Author's declaration of originality
+
+I hereby certify that I am the author of this report. All the used materials, references to the literature and the work of others have been referred to, and the use of AI tools is described in section 2.1. This report has not been presented for examination anywhere else.
+
+Author: Javid Malikzade
+
+06.12.2026
+
 # Abstract
 
 This report describes pwm, a password manager that runs on the command line. It was made as the
