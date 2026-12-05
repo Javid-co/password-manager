@@ -110,6 +110,26 @@ bandit -r src
 There are 243 tests. A few only run on Linux/macOS (file modes, symlinks) or only on Windows
 (page locking), so on Windows 239 pass and 4 are skipped, and on Linux 242 pass and 1 is skipped.
 
+The tests use a fake `getpass`. On Windows, `tools/console_check.py` runs the real program in a
+console instead, and checks the hidden prompts, the file permissions and that no secret ends up
+in a file:
+
+```
+pip install pywinpty
+python tools/console_check.py
+```
+
+All test cases and the saved test output are described in [docs/testing.md](docs/testing.md).
+
+### Building the report
+
+`docs/report.pdf` is made from `docs/report.md`. Microsoft Edge or Google Chrome prints it:
+
+```
+pip install -e ".[docs]"
+python tools/build_report.py
+```
+
 ### Files pwm creates
 
 Next to the vault (by default in `~/.pwmanager/`):
@@ -136,12 +156,26 @@ src/pwmanager/
   clipboard.py  copy and clear the clipboard
   errors.py     base error class
 tests/          pytest tests for each module, plus a fuzz test
-docs/           design document, report draft and progress notes
+tools/          console_check.py (real console test on Windows), build_report.py (report PDF)
+docs/           report, user manual, design, testing, demo and progress notes
 ```
 
+## Documents
+
+- [docs/report.pdf](docs/report.pdf): the final report (made from [docs/report.md](docs/report.md))
+- [docs/user-manual.md](docs/user-manual.md): how to install and use pwm
+- [docs/design.md](docs/design.md): the design and the threat model
+- [docs/testing.md](docs/testing.md): the test cases and how to run them, with the saved output
+  in [docs/test-results/](docs/test-results/)
+- [docs/demo.md](docs/demo.md): the live demo for the final presentation
+
 ## Status
+
+The project is finished.
 
 - Checkpoint 1: design and repo setup (done)
 - Checkpoint 2: core features working, see [docs/progress-checkpoint2.md](docs/progress-checkpoint2.md)
 - Checkpoint 3: near-final, see [docs/progress-checkpoint3.md](docs/progress-checkpoint3.md)
   and the draft report [docs/report-draft.md](docs/report-draft.md)
+- Final version: the master password minimum went up from 12 to 15 characters, and the user
+  manual, the test documentation, the demo and the final report were added
