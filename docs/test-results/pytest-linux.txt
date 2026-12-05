@@ -3,7 +3,7 @@ date: 2026-12-06 00:20 (UTC+2)
 system: Ubuntu 24.04.5 LTS, kernel 6.6.87.2-microsoft-standard-WSL2
 python: 3.12.3
 packages: argon2-cffi==25.1.0, argon2-cffi-bindings==26.2.0, cryptography==51.0.1, pytest==9.2.0
-commit: 7c901b7 (code unchanged since then, only docs were added)
+commit: 159f290 (code unchanged since then, only docs were added)
 command: python3 -m pytest -v -rs -p no:cacheprovider
 (the dependencies were unpacked from wheels into a folder on PYTHONPATH, because the WSL image has no pip)
 

@@ -29,7 +29,7 @@ derivation. All other tests use the real Argon2id settings.
 
 ## 2. Results
 
-Run on 6 December 2026 on commit `7c901b7` (the code hasn't changed since, only the docs).
+Run on 6 December 2026 on commit `159f290` (the code hasn't changed since, only the docs).
 
 | System | Python | Result |
 |---|---|---|
@@ -170,7 +170,7 @@ pip install pywinpty
 python tools\console_check.py
 ```
 
-Last run on 6 December 2026 with the code from commit `7c901b7`, Python 3.13.7 on Windows 11.
+Last run on 6 December 2026 with the code from commit `159f290`, Python 3.13.7 on Windows 11.
 All 18 steps passed.
 
 | Step | What I did | What happened |

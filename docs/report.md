@@ -159,9 +159,9 @@ I used generative AI a lot in this project, so here's how. From Checkpoint 2 on,
 the tests and the documents were written with Claude, a large language model by Anthropic (the
 Claude Opus 5.5 model), through its Claude Code tool [6]. Claude Code works directly in the
 project folder: it reads the files, writes code and documents, runs the tests and makes commits.
-Every commit it helped with has a `Co-Authored-By: Claude` line, and that's every commit from
-Checkpoint 2 on. Only the six Checkpoint 1 commits don't have it. For the final version Claude
-also wrote the first version of this report, the user manual, the test documentation and the two
+The Checkpoint 2 and 3 commits have a `Co-Authored-By: Claude` line. The commits for the final
+version don't have that line, but Claude helped with them in the same way. For the final version
+Claude also wrote the first version of this report, the user manual, the test documentation and the two
 scripts in `tools/`, and it ran the test runs whose output is saved in `docs/test-results/`. I'm
 responsible for the content of this report and of the code, and I checked them before handing
 them in.

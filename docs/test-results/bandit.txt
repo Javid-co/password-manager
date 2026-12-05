@@ -1,6 +1,6 @@
 bandit static analysis
 date: 2026-12-06 00:19 (UTC+2), Windows 11, Python 3.13.7, bandit 1.9.4
-commit: 7c901b7
+commit: 159f290
 
 1) Normal run: bandit -r src
    The 7 findings checked by hand have a # nosec comment with the reason in the code.
