@@ -137,8 +137,8 @@ class SecretBytes:
 # ---------------------------------------------------------------- wipe()
 
 def _data_address(obj):
-    # For bytes and compact ASCII str objects in CPython, the characters are
-    # stored at the end of the object, followed by one NUL byte.
+    # For bytes and compact ASCII str objects in CPython, the characters
+    # are stored at the end of the object, followed by one NUL byte.
     return id(obj) + sys.getsizeof(obj) - len(obj) - 1
 
 

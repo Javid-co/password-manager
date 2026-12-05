@@ -8,7 +8,7 @@ the 18 steps in docs/testing.md section 5 and checks each result.
 Windows only. It needs pywinpty, which is not a dependency of pwm itself:
 
     pip install pywinpty
-    python tools\\console_check.py
+    python tools/console_check.py
 
 Everything happens in a new temporary home folder, so your own vault is
 never touched. --transcript FILE saves what the console showed.
