@@ -88,7 +88,7 @@ The report is in English and contains 23 pages of text, 4 chapters, 7 figures, 8
 
 Most people have dozens of accounts, and reusing one password for all of them is the usual way
 they get broken into. A password manager solves this by remembering a different strong password
-for every account. That also makes it a valuable target: one file holds everything, so a mistake
+for every account. That also makes it worth attacking: one file holds everything, so a mistake
 in the encryption, in the file handling or in the way secrets are kept in memory exposes all of a
 person's accounts at once.
 
@@ -273,8 +273,8 @@ the allowed range is still caught, because the header is associated data and the
 ## 2.4 Master password and authentication
 
 The project instructions say that the master password should be stored securely with a hashing
-method such as bcrypt, never in plaintext [1]. pwm goes one step further and doesn't store
-the master password or any hash of it. The password goes through Argon2id, which is itself a
+method such as bcrypt, never in plaintext [1]. pwm doesn't store the master password or any
+hash of it at all. The password goes through Argon2id, which is itself a
 password hashing function, and the result is the key. The key isn't stored either. The program
 knows the password was right when GCM decryption succeeds, because a wrong password gives a wrong
 key and the tag check fails. A separately stored hash would only give an attacker a second target
@@ -476,7 +476,7 @@ are the weakness CWE-209 [30], and OWASP also recommends generic messages for th
 details only in a protected log [31]. The exit code is 0 for success, 1 for an error, 2 for
 bad arguments and 130 when the user presses Ctrl+C.
 
-Key events are written to `pwm.log` next to the vault, one JSON object per line. Every line has the
+Security events are written to `pwm.log` next to the vault, one JSON object per line. Every line has the
 time, the level, the event, the outcome, the command, the user (the uid on Linux, the SID on
 Windows) and the process ID. These are the "when, where, who and what" that OWASP lists for
 security logs [32]. pwm has no network side, so the user and the process ID take the place
@@ -663,7 +663,7 @@ Table 5. The automated tests.
 | `test_crypto.py` | 18 | Round trip, wrong password, changed ciphertext and header, weak or huge KDF settings, nonce reuse |
 | `test_secmem.py` | 18 | Wiping bytes and strings, the key buffer, plaintext wiped after encrypting and decrypting, every typed secret wiped |
 | `test_storage.py` | 14 | Atomic save, no temporary files left, permissions, bad paths, traversal, symlinks, size limit |
-| `test_audit.py` | 12 | JSON lines, key events logged, no secrets in any file, log injection, a broken log |
+| `test_audit.py` | 12 | JSON lines, security events logged, no secrets in any file, log injection, a broken log |
 | `test_vault.py` | 9 | Create, unlock, change the master password, no hash or plaintext on disk |
 | `test_fuzz.py` | 4 | About 900 randomly changed vault files, headers and payloads, and deeply nested JSON |
 
@@ -832,11 +832,11 @@ works, but only with care, and the vault had to keep its own copies so that wipi
 other code. On Windows `chmod 600` does nothing, so the permissions had to be read and written as
 ACLs through the Win32 API, which was harder than I expected.
 
-I also learned that the choices in the crypto part matter more than the code. The code that
-encrypts the vault is short, but the decisions around it, like using the header as associated
-data, refusing weak and huge KDF settings, and making a new nonce on every save, are what protect
-the vault. The tests found real bugs, the fuzzer most of all. Standards also change: the 12-character
-minimum was fine when I chose it, and the new NIST guideline made me change it to 15.
+The code that encrypts the vault is short. Most of the protection in that part comes from the
+decisions around it: using the header as associated data, refusing weak and huge KDF settings, and
+making a new nonce on every save. The tests also found real bugs, for example the `RecursionError`
+from deeply nested JSON. The 12-character minimum I chose at the start was below what NIST SP
+800-63B-4 asks for, and I only changed it to 15 after reading the guideline for the final version.
 
 If I continued the project, I would first work on rollback. A save counter kept in the vault and
 also outside the vault folder would show when an older copy was put back, unless the attacker
