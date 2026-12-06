@@ -175,8 +175,9 @@ Python 3.12. The test results in chapter 3 are from 6 December 2026.
 
 ## 2.2 Structure of the program
 
-The code is in `src/pwmanager/`. It has about 2000 lines in 10 modules, of which 1592 are lines of
-code without comments and blank lines (as counted by Bandit). Table 1 shows what each module does.
+The code is in `src/pwmanager/`. It has 10 modules plus the small `__init__.py` and `__main__.py`,
+about 2000 lines in all, of which 1592 are lines of code without comments and blank lines (as
+counted by Bandit). Table 1 shows what each module does.
 
 Table 1. Modules of pwm.
 
@@ -218,8 +219,8 @@ expensive. pwm uses 3 iterations, 64 MiB of memory and 4 lanes, a 16-byte random
 "a uniformly safe option" when less memory is available [7, Sec. 4]. They are also well
 above the OWASP minimum for Argon2id of 19 MiB and 2 iterations [8].
 
-The entries are turned into JSON and encrypted with AES [9] with a 256-bit key in Galois/
-Counter Mode [10]. GCM gives confidentiality and integrity together: decryption fails if
+The entries are turned into JSON and encrypted with AES [9] with a 256-bit key in
+Galois/Counter Mode [10]. GCM gives confidentiality and integrity together: decryption fails if
 even one bit of the ciphertext or of the associated data was changed. Figure 2 shows the whole
 scheme.
 
@@ -389,7 +390,7 @@ a file. What wiping can't reach is described in section 3.6.
 
 ## 2.7 Input validation and sanitization
 
-All input rules are in `validate.py`. The CLI uses them when it reads input. The vault uses them
+The rules for the fields are in `validate.py`, and the vault path is checked in `storage.py`. The CLI uses them when it reads input. The vault uses them
 again inside every record operation, so code that calls the vault directly can't skip them. The
 vault also checks every record it reads after decrypting, in case an older version or a bug stored
 something that isn't allowed. Where possible the rules are allow-lists, as OWASP recommends
@@ -421,8 +422,8 @@ username that looks like someone else's.
 
 Usernames and notes are normalised to NFC [25], so the same text always has the same code
 points. For example "é" can be one character or "e" plus a combining accent. The length is counted
-after normalising, and very long input is refused before normalising, so it isn't processed at
-all. Passwords aren't normalised, because a stored password has to stay exactly as the website
+after normalising. Input more than four times the limit is refused before normalising, so a huge
+input isn't processed at all. Passwords aren't normalised, because a stored password has to stay exactly as the website
 expects it.
 
 `--length` shows why one check isn't enough. Python's `int()` accepts `" 20"`, `"2_0"`, `"+20"`
@@ -482,7 +483,7 @@ Windows) and the process ID. These are the "when, where, who and what" that OWAS
 security logs [32]. pwm has no network side, so the user and the process ID take the place
 of a source address. The logged events are: vault created, unlocked or failed to unlock, saved,
 entry added, read, listed, updated, deleted and copied, password generated, master password
-changed, access denied, permissions fixed, input rejected, command cancelled and unexpected error.
+changed, access denied, permissions fixed, input rejected, command cancelled and errors.
 Figure 5 shows four records from the log of a test run. In the file each record is one line. Here
 they're wrapped to fit the page, and the Windows SID is shortened.
 
@@ -509,7 +510,7 @@ the only extra fields are `reason`, `file` and `count`. Every value must match a
 for example a reason is at most 40 letters, digits or underscores. Anything else is written as
 "invalid". There's no field for free text, so passwords, usernames, notes and error messages can't
 be logged, which is the weakness from CWE-532 [33]. Entry names aren't logged either, because
-the vault hides them on purpose. Every line is written with `json.dumps` and `ensure_ascii`, so a
+the vault keeps them encrypted. Every line is written with `json.dumps` and `ensure_ascii`, so a
 value with a newline can't start a fake log line, the log injection from CWE-117 [34].
 
 The log file gets the same owner and permission checks as the vault. When it reaches 1 MiB it's

@@ -152,7 +152,7 @@ would be.
 |---|---|---|---|
 | V1 | Someone reads the vault file | High | All entries are encrypted with AES-256-GCM. Only the salt, nonce and KDF settings are stored in plain text, and they are not secret. |
 | V2 | Someone modifies the vault file (ciphertext or header) | High | GCM authenticates the ciphertext. The header (version, salt, KDF settings) is passed as associated data, so changing it also makes decryption fail. |
-| V3 | Attacker lowers the KDF settings in the header to make guessing faster | Medium | The program refuses to open a vault with settings below the minimum values it uses itself. |
+| V3 | Attacker lowers the KDF settings in the header to make guessing faster | Medium | The program refuses to open a vault with settings below the minimum values it uses itself, or above a maximum (20 iterations, 1 GiB, 16 lanes) so a changed header can't use up all the memory. |
 | V4 | The same nonce is used twice with the same key, which breaks GCM | High | A new random 12-byte nonce is made with `os.urandom` on every save. |
 | V5 | Another user on the machine reads the file | Medium | The vault folder is created with mode 0700 and the file with 0600. On Windows the file gets a private ACL. See A1-A2. |
 | V6 | The program crashes while saving and leaves a broken vault | Medium | It writes to a temporary file in the same folder, calls `fsync`, and then uses `os.replace`, which is atomic. The old vault stays until the new one is complete. |
@@ -187,7 +187,7 @@ has their own vault, and the program makes sure one user can't use or read anoth
 |---|---|---|---|
 | A1 | Another user places or replaces a vault, lock or log file that pwm then uses | Medium | Every file is checked when it is opened: the owner must be the current user (uid on Linux, SID on Windows). If not, pwm refuses with "belongs to another user". On Linux the check uses the open file descriptor, so it checks the file that was really opened. |
 | A2 | Our own files can be read by other users (wrong mode, or the inherited ACL on Windows) | Medium | New files are made private before anything is written to them: 0600 on Linux, an ACL with only the current user on Windows. An existing file with too open permissions is fixed and the fix is logged. A folder the user picked is not changed, only `~/.pwmanager` and folders pwm creates. |
-| A3 | A record operation runs on a locked vault, or by a different user than the one who unlocked it | Low | Every record operation (list, read, add, update, delete, save, change master) starts with `_authorize()`, which refuses in both cases. |
+| A3 | A record operation runs on a locked vault, or by a different user than the one who unlocked it | Low | Every record operation (check if a name exists, list, read, add, update, delete, save, change master) starts with `_authorize()`, which refuses in both cases. |
 | A4 | Two pwm commands change the vault at the same time and one change is lost | Low | The vault is locked with `flock` / `msvcrt.locking` on `vault.json.lock` from unlock until the command ends. A second command gets "the vault is being used by another pwm command". |
 
 ### 2.6 Logging and error handling (added in Checkpoint 3)
@@ -232,7 +232,8 @@ Changing the master password makes a new salt and a new key and re-encrypts ever
 ### Vault format
 
 The vault is one JSON file. The header is readable but authenticated. Everything else is inside
-the ciphertext, so an attacker can't even see the entry names or how many entries there are.
+the ciphertext, so an attacker can't see the entry names. Only the file size gives a rough idea of how many
+entries there are.
 
 ```json
 {

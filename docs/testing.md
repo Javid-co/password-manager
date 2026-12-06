@@ -225,8 +225,8 @@ be repeated:
 - one file with 200 000 levels of nested brackets
 
 The only allowed results are that the vault opens or that one of the program's own errors comes
-out. Anything else (`KeyError`, `TypeError`, `RecursionError` ...) would crash the program
-with a traceback.
+out. Anything else (`KeyError`, `TypeError`, `RecursionError` ...) would end as "unexpected error"
+and is a bug.
 
 ## 8. Problems found and fixed during the project
 

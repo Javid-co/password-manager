@@ -174,6 +174,8 @@ class Report:
         self.meta = meta
         self.body = markdown.markdown(body_md, extensions=["tables", "fenced_code", "sane_lists"],
                                       output_format="html5")
+        # A pipe in a table cell is written as \| in the source; show it as |.
+        self.body = self.body.replace(r"\|", "|")
         # Reference list entries start with [n].
         self.body = re.sub(r"<p>\[(\d+)\] ", r'<p class="ref">[\1] ', self.body)
         # Inline code may break at a space, but not inside --length or change-master.
